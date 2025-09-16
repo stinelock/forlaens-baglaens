@@ -1,0 +1,1076 @@
+/* CSS Reset */
+* {
+    margin: 0;  
+    padding: 0;  
+    box-sizing: border-box; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    height: 100%;  
+    font-family: Arial, sans-serif;  
+}
+
+img {
+    max-width: 100%;  
+    height: auto;  
+}
+
+a {
+    text-decoration: none;  
+    color: #000;  
+}
+
+ul, ol {
+    list-style: none;  
+}
+
+body {
+    margin: 0;  
+    background-color: #E2DDCE;  
+}
+
+.image-container {
+    background-color: #E2DDCE;
+}   
+
+.image-container #forbillede {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+/* Hvidt logo øverst venstr hjørne */
+.image-container #logo {
+    position: absolute;  
+    top: 10px;  
+    left: 10px; 
+    z-index: 10;  
+    width: 50px;  
+    transition: transform 0.3s ease-out
+}
+
+.image-containermenu #logomenu {
+    position: absolute;  
+    top: 20px;  
+    left: 20px; 
+    z-index: 10;  
+    width: 50px;  
+    transition: transform 0.3s ease-out
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+.welcome-text {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+    white-space: nowrap;
+    font-family: Oswald;
+    letter-spacing: 2px;
+}
+
+.image-container #mainlogo {
+    max-width: 550px; 
+    min-width: 275px; 
+    width: 40vw; 
+    height: auto; 
+    margin: 0 auto; 
+    display: block; 
+}
+
+.subtext {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #EFFFFF;
+    font-family: Lato;
+    letter-spacing: 4px;
+}
+
+
+/* De to røde knapper */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.button {
+    background-color: #75242C;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1rem;
+    font-family: Lato;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    transition: transform 0.3s;
+    width: 12.5em;
+    align-items: center; 
+}
+
+.button:hover {
+    background-color: #A4414B;
+    transform: translateY(-3px) scale(1.03); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); 
+}
+
+.image-container #logo:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s;
+}
+
+.image-containermenu #logomenu:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s;
+}
+
+
+/* Forsidebillede og logo media queries */
+/* Responsiv design for skærme over 768px */
+@media (min-width: 768px) {
+    #front-page-image img {
+        width: auto; 
+        height: auto;  
+    }
+
+    .image-container #logo {
+        content: url(/img/LogostorHvid.webp);
+        width: 200px;
+        top: 25px;
+        left: 25px;
+    }
+
+    #logo {
+        content: url(/img/LogostorHvid.webp);  
+        width: 400px;  
+    }
+
+     .image-containermenu #logomenu {
+        content: url(/img/LogoStor.webp);  /* Ændrer logoet til et større billede */
+        width: 200px;  
+    }
+
+    .buttons {
+        flex-direction: row; 
+        justify-content: center; 
+        gap: 20px; 
+    }
+
+}
+
+/* White Header */
+.header-white {
+    background-color: transparent;
+    position: absolute;
+    width: 100%;
+    z-index: 3;
+    transition: background-color 0.3s ease;
+    padding: 10px 0;
+}
+
+/* Menu */
+.menu-white {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: transparent;
+    max-height: 0;
+    position: absolute;
+    top: 0; /* Position the menu directly below the header */
+    left: 0;
+    right: 0;
+    z-index: 2;
+    transition: max-height 0.3s ease, background-color 0.3s ease, padding 0.3s ease;
+
+}
+
+/* Menu Items */
+.menu-white li {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s ease; 
+    pointer-events: none;
+}
+
+/* Menu Links */
+.nav-link-white {
+    color: #ffffff;
+    padding: 10px 20px;
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    font-family: Lato;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* Underline Effect */
+.nav-link-white::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px; 
+    transform: translateX(-50%) scaleX(0);
+    width: 50%; 
+    height: 1px; 
+    background-color: white;
+    transition: transform 0.3s;
+    transform-origin: center;
+}
+
+.nav-link-white:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Burger Icon */
+.menu-icon-white {
+    cursor: pointer;
+    padding: 10px 20px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+    user-select: none;
+}
+
+.navicon-white {
+    background: #ffffff;
+    display: block;
+    height: 2px;
+    width: 18px;
+    position: relative;
+    transition: 0.2s ease-out;
+}
+
+.navicon-white::before,
+.navicon-white::after {
+    background: #ffffff;
+    content: '';
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    transition: all 0.2s ease-out;
+}
+
+.navicon-white::before {
+    top: 5px;
+}
+
+.navicon-white::after {
+    top: -5px;
+}
+
+/* Menu Button (Checkbox) */
+.menu-btn-white {
+    display: none;
+}
+
+/* Menu Fold-Out on Checkbox Check */
+.menu-btn-white:checked ~ .menu-white {
+    background-color: #E2DDCE; 
+    max-height: 100vh; 
+    overflow: hidden; 
+    padding: 20px 0; 
+    transition: max-height 0.3s ease, background-color 0.3s ease, padding 0.3s ease;
+}
+
+.menu-btn-white:checked ~ .menu-white li {
+    opacity: 1; 
+    pointer-events: auto; /* Enable interaction when visible */
+}
+
+/* Burger Icon Animation */
+.menu-btn-white:checked ~ .menu-icon-white .navicon-white {
+    background: transparent;
+}
+
+.menu-btn-white:checked ~ .menu-white .nav-link-white::after {
+    width: 10%; /* Make the underline narrower when the menu is open */
+}
+
+.menu-btn-white:checked ~ .menu-icon-white .navicon-white::before {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+.menu-btn-white:checked ~ .menu-icon-white .navicon-white::after {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+/* Responsive Design for Larger Screens */
+@media (min-width: 768px) {
+    .menu-white {
+        max-height: none;
+        position: static;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .menu-icon-white {
+        display: none;
+    }
+
+    .menu-white li {
+        display: inline;
+        opacity: 1; /* Make text always visible */
+        pointer-events: auto; /* Enable interaction */
+    }
+}
+
+
+/* Sort header */
+.header-black {
+    background-color: transparent;
+    position: absolute;
+    width: 100%;
+    z-index: 3;
+    transition: background-color 0.3s ease;
+    padding: 10px 0;
+}
+
+
+.menu-black {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: transparent;
+    max-height: 0;
+    transition: max-height 0.3s ease-out;
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+
+.menu-black li {
+    display: block;
+}
+
+/* Nav links til undersider med sort tekst */
+.nav-link-black {
+    color: #000000;
+    padding: 10px 20px;
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    font-family: Lato;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+
+.nav-link-black::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px; 
+    transform: translateX(-50%) scaleX(0);
+    width: 3em; 
+    height: 2px; 
+    background-color: black;
+    transition: transform 0.3s;
+    transform-origin: center;
+}
+
+.nav-link-black:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Burger ikonet */
+.menu-icon-black {
+    cursor: pointer;
+    padding: 20px 20px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+    user-select: none;
+}
+
+.navicon-black {
+    background: #000000;
+    display: block;
+    height: 2px;
+    width: 18px;
+    position: relative;
+    transition: 0.2s ease-out;
+}
+
+.navicon-black::before,
+.navicon-black::after {
+    background: #000000;
+    content: '';
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    transition: all 0.2s ease-out;
+}
+
+.navicon-black::before {
+    top: 5px;
+}
+
+.navicon-black::after {
+    top: -5px;
+}
+
+
+.menu-btn-black {
+    display: none;
+}
+
+
+.menu-btn-black:checked ~ .menu-black {
+    max-height: 300px; 
+}
+
+/* Burger Ikon animation */
+.menu-btn-black:checked ~ .menu-icon-black .navicon-black {
+    background: transparent;
+}
+
+.menu-btn-black:checked ~ .menu-icon-black .navicon-black::before {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+.menu-btn-black:checked ~ .menu-icon-black .navicon-black::after {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+
+@media (min-width: 768px) {
+    .menu-black {
+        max-height: none;
+        position: static;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .menu-icon-black {
+        display: none;
+    }
+
+    .menu-black li {
+        display: inline;
+    }
+}
+
+/* Artikel på forsiden */
+
+.main-article {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+    background-color: #E2DDCE; 
+    padding: 20px; 
+    color: #333; 
+    font-family: Lato; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+.main-article .image-article {
+    max-width: 80%;
+    display: block;
+    margin: 0 auto;
+}
+
+.main-article .image-article2 {
+    display:none;
+}
+    
+.main-article h2 {
+    font-family: Oswald;
+}
+
+.section-taste, .section-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+}
+
+.section-taste .content, .section-reviews .content {
+    text-align: center;
+}
+
+.section-taste h2, .section-reviews h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-taste p, .section-reviews p {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.section-reviews blockquote {
+    font-size: 1.4rem;
+    font-style: italic;
+    font-family: Lato;
+    font-weight: light;
+    background-color: #C4885E; 
+    padding: 14px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width:90%;
+    max-width: 550px;
+    margin: 0 auto 10px auto;
+}
+
+.section-taste .image-article, .section-reviews .image-article {
+    text-align: center;
+}
+
+.section-taste .image-article img, .section-reviews .image-article img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; 
+}
+
+@media (min-width: 768px) {
+    .section-taste, .section-reviews {
+        flex-direction: row; 
+        align-items: center; 
+    }
+
+    .section-taste .image-article {
+        display: block; 
+        order: 2; 
+        margin-left: 20px; 
+    }
+
+    .section-taste .image-article img {
+        max-height: 600px; 
+        max-width: 95%;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-taste .content {
+        order: 1; 
+    }
+
+    .section-reviews .image-article2 {
+        display: block; 
+        order: 1; 
+        margin-right: 20px; 
+    }
+
+    .section-reviews .image-article2 img {
+        max-width: 00px; 
+        max-width: 95%;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-reviews blockquote {
+        max-width: 20em;
+       max-width: 95%; 
+       box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-reviews .content {
+        order: 2; 
+    }
+}
+
+
+/* Footer */
+footer {
+    background-color: #BAAC83;
+    padding: 20px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: 20px;
+}
+
+/* Footer text */
+footer p {
+    margin: 10px 0;
+    font-family: Oswald;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+/* Footer links */
+footer a {
+    color: #75242C;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Smiley icon */
+.kontrolrapport .smiley-icon {
+    display: flex;
+    margin: 0 10px;
+    font-size: 40px;
+    color: #000000;
+    transition: opacity 0.3s ease;
+}
+
+.kontrolrapport .smiley-icon:hover {
+    opacity: 0.7;
+}
+
+/* Social media icons */
+.social-media {
+    display: flex;
+    gap: 10px;
+    justify-content: left;
+}
+
+/* Media Query for larger screens */
+@media (min-width: 1024px) {
+    .footer-content {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 50px;
+    }
+
+    .social-media, .kontrolrapport {
+        flex: 1; /* Allow the columns to take equal space */
+        text-align: center;
+    }
+}
+
+
+/* Sociale medie ikoner */
+.social-media {
+    margin-top: 10px;
+}
+
+
+
+.social-media .social-icon {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 40px;
+    color: #75242C;
+    transition: opacity 0.3s ease;
+}
+
+.social-media .social-icon:hover {
+    opacity: 0.7;
+}
+
+/* Menukort Overskrift - Centreret i midten af skærmen */
+.menu-title {
+    text-align: center;
+    font-size: 36px;
+    font-family: 'Oswald', sans-serif;
+    text-decoration: underline;
+    color: #000000;
+    margin: 0;
+    padding-top: 20vh;
+    width: 100%;
+    position: relative;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; 
+}
+
+/* Menu Kolonner */
+.menu-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* To kolonner */
+    gap: 20px;
+    justify-items: center;
+}
+
+.menu-row{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+}
+
+.column{
+    display: flex;
+    flex-direction: column;
+}
+
+/* Menu Bokse */
+.menu-box {
+    width: 150px;
+    height: 60px;
+    color: #E2DDCE;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #75242C;
+    transition: background-color 0.3s;
+    transition: transform 0.3s;
+    margin: 20px;
+}
+
+.menu-box:hover {
+    background-color: #A4414B;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px); /* Smooth move on Y axis */
+}
+
+/* Media Query for større skærme (f.eks. tablets og desktops) */
+@media (min-width: 1024px) {
+    /* Skjuler boksene på større skærme */
+    .menu-box {
+        display: none;
+    }
+
+    /* Justerer menuen for større skærme */
+    .menu-columns {
+        grid-template-columns: 1fr 1fr; /* Menuen opdeles i 2 kolonner */
+        gap: 20px;
+        margin-top: 150px;
+        width: 80%;
+        margin: 40px auto;
+    }
+
+    /* Menu layout på større skærme */
+    .menu-content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        width: 80%;
+        margin: 40px auto;
+    }
+
+    /* Menu sektioner (kolonner) */
+    .menu-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Yderligere Menukort Overskrifter */
+.menu-subtitle {
+    text-align: center;
+    font-size: 24px;
+    font-family: 'Oswald', sans-serif;
+    text-decoration: underline;
+    color: #000000;
+    margin: 20px 0;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Menu Sektion Overskrifter */
+.menu-section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 1.1rem;
+    font-family: Lato;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.menu-section h3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.menu-item p {
+    margin: 0;
+    
+    
+}
+
+.price {
+    margin-left: auto;
+}
+
+/* Book bord formular */
+.content {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form-box {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    transition: all 0.4s ease;
+}
+
+.form-page {
+    display: none;
+}
+
+.form-page p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-family: Lato;
+}
+
+.form-page.active {
+    display: block;
+}
+
+.form-heading {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-family: Oswald;
+    letter-spacing: 2px;
+}
+
+.form-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-family: Lato;
+}
+
+.form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+.form-checkbox-container {
+    margin-bottom: 20px;
+}
+
+.form-checkbox-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-family: Lato;
+}
+
+.form-checkbox {
+    margin-right: 10px;
+}
+
+.form-button-group {
+    display: flex;
+    justify-content: space-between;
+    font-family: Lato;
+}
+
+.form-next-btn, .form-prev-btn, .form-confirm-btn {
+    background-color: #E2DDCE;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: Lato;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-prev-btn {
+    background-color: #E2DDCE;
+}
+
+.form-next-btn {
+    background-color: #E2DDCE;
+    float: right;
+    text-decoration: black;
+}
+
+.form-confirm-btn {
+    background-color: #75242C;
+    cursor: not-allowed;
+    color: white
+}
+
+.form-confirm-btn.enabled {
+    cursor: pointer;
+    background-color: #75242C;
+}
+
+.form-next-btn:hover, .form-prev-btn:hover, .form-confirm-btn.enabled:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); 
+}
+
+.form-next-btn:hover, .form-prev-btn:hover {
+    background-color: #c5c1b3;
+}
+
+.form-confirm-btn.enabled:hover
+{
+    background-color: #A4414B;
+}
+
+.form-page {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9); 
+    transition: opacity 0.6s ease, transform 0.6s ease; 
+}
+
+.form-page.active {
+    display: block;
+    opacity: 1;
+    transform: scale(1); 
+}
+
+.form-page.exiting {
+    opacity: 0;
+    transform: scale (1.1); 
+}
+
+.omos-content h2 {
+    text-align: center;
+    font-size: 36px;
+    font-family: 'Oswald', sans-serif;
+    color: black;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.omos-content {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+.omos-content p {
+    font-family: Lato;
+}
+
+.section-om-os {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 0px; 
+    padding: 0 20px; 
+}
+
+.section-om-os .content {
+    text-align: center;
+}
+
+.section-om-os p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+.omos-image {
+  max-width: 85%;  
+  margin: 0 auto;
+}
+
+.omos-image img {
+    border-radius: 2px; 
+}
+
+.instagram-section {
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column; 
+}
+
+.instagram-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+@media (min-width: 768px) {
+    .section-om-os {
+        flex-direction: row; 
+        justify-content: space-between; 
+        align-items: center; 
+    }
+
+    .omos-content {
+        width: 50%; 
+        text-align: left; 
+    }
+
+    .omos-image {
+        width: 45%; 
+        max-width: 100%; 
+    }
+}
+
+.red {
+color: #A4414B;
+font-weight: bold;
+}
+
+.line {
+    position: absolute;
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 1.5px; 
+    background-color: #000; 
+    height: 165em; 
+}
+
+@media (max-width: 1024px) {
+    .line {
+        display: none;
+    }
+}
